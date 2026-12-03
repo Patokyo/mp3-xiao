@@ -90,7 +90,7 @@
 	(footprint "Connector_JST:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal"
 		(layer "F.Cu")
 		(uuid "01dd3e88-9903-46b1-9ef0-accf63f932f8")
-		(at 160.945 84.625)
+		(at 166 94.55)
 		(descr "JST PH series connector, S2B-PH-K (http://www.jst-mfg.com/product/pdf/eng/ePH.pdf)")
 		(tags "connector JST PH horizontal")
 		(property "Reference" "BT1"
@@ -509,6 +509,92 @@
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "mp3-xiao-custom:Battery_503040"
+		(layer "B.Cu")
+		(uuid "27f84a1b-29b2-4a5c-915d-8c1fea089d66")
+		(at 117 120.2 90)
+		(descr "LiPo pouch cell 503040, 600 mAh, 30 x 40 x 5 mm. Mechanical placeholder: no pads, space reserved by the BT2 keepout zone.")
+		(tags "battery lipo pouch 503040")
+		(property "Reference" "BT2"
+			(at 0 -22 0)
+			(layer "B.SilkS")
+			(uuid "f7503de2-f74b-4617-8ccb-7dade83f528f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "503040 600mAh"
+			(at 0 22 0)
+			(layer "B.Fab")
+			(uuid "12a81c15-988f-4ee0-b48c-c20a27b6814a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "9542a79d-4fdf-4959-9e31-87a8c164356a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr board_only)
+		(fp_rect
+			(start -15 -20)
+			(end 15 20)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.SilkS")
+			(uuid "4ad25950-f508-4dc0-b76a-f864f824e744")
+		)
+		(fp_rect
+			(start -15 -20)
+			(end 15 20)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "10e66321-a1d9-4503-9bcf-ec5d77824d3a")
+		)
+		(fp_rect
+			(start -15.5 -20.5)
+			(end 15.5 20.5)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "3ec04a50-8954-45d9-8407-2bea54289cc9")
+		)
+		(embedded_fonts no)
+		(model "${KIPRJMOD}/3dmodels/Battery_503040.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -1046,7 +1132,7 @@
 			(uuid "da7c7f90-3ac4-43d2-ba5c-a9bd793edeca")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Display.3dshapes/ER_OLEDM0.91_1x-I2C.step"
+		(model "${KIPRJMOD}/3dmodels/ER-OLEDM0.91-1x-I2C.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -4298,15 +4384,15 @@
 			(uuid "46f4f960-5a93-4d3e-a7ba-1a35d7dad317")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_SPDT_Shouhan_MSK12C02.step"
+		(model "${KIPRJMOD}/3dmodels/MSK12C02.step"
 			(offset
-				(xyz 0 0 0)
+				(xyz 0 0.1 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz -90 0 0)
 			)
 		)
 	)
@@ -31064,6 +31150,17 @@
 			(uuid "4f16980a-e238-49b9-ab30-4ce558f7537e")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Seeed_Studio_XIAO_Series.3dshapes/XIAO-ESP32-S3-SMD.step"
+			(offset
+				(xyz 15.054 8.686 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 270)
+			)
+		)
 	)
 	(footprint "Connector_Audio:Jack_3.5mm_KoreanHropartsElec_PJ-320D-4A_Horizontal"
 		(layer "F.Cu")
@@ -31422,7 +31519,7 @@
 			(uuid "32284594-0254-4486-9dee-8c1920a9016a")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_Audio.3dshapes/Jack_3.5mm_KoreanHropartsElec_PJ-320D-4A_Horizontal.step"
+		(model "${KIPRJMOD}/3dmodels/PJ-320D-4A.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -34909,6 +35006,42 @@
 		(fill no)
 		(layer "Edge.Cuts")
 		(uuid "a3e8a092-0ef1-46ff-a16b-3b2d176505e8")
+	)
+	(zone
+		(net 0)
+		(net_name "")
+		(layers "F.Cu" "B.Cu")
+		(uuid "dd742e6b-d5d6-4469-8f45-ceab4ccc4ad9")
+		(name "BT2 battery keepout")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(filled_areas_thickness no)
+		(keepout
+			(tracks not_allowed)
+			(vias not_allowed)
+			(pads not_allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+		)
+		(polygon
+			(pts
+				(xy 96.8 105)
+				(xy 137.2 105)
+				(xy 137.2 135.4)
+				(xy 96.8 135.4)
+			)
+		)
 	)
 	(embedded_fonts no)
 )
