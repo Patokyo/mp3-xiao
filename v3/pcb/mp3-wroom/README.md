@@ -13,6 +13,7 @@ power switch that only gates the 3V3 converter.
 | `gen/sexpr.py` | S-expression reader/writer used by the generator |
 | `gen/netlist.py` | Netlist extractor (wires + labels + pins), used to verify connectivity |
 | `gen/preview.py` | PNG preview + layout collision check |
+| `gen/validate.py` | Structural check against KiCad's own parser rules (see below) |
 
 ---
 
@@ -205,6 +206,17 @@ Values that depend on a formula:
   symbol pin has exactly one net (or an explicit no-connect), all `lib_id`s exist in
   `lib_symbols`, the layout has no overlapping bodies/labels (`gen/preview.py` reports
   0 collisions) and the extracted net list matches the intended connections above.
+* **Two KiCad load failures were found and fixed after the first push** — the file is
+  written by a script, not by Eeschema, so it has to obey the parser's rules exactly:
+  * `Invalid symbol unit name prefix …` — the per-unit child symbols inside `lib_symbols`
+    (`R_0_1`, `USB_C_Receptacle_USB2.0_16P_1_1`, …) must **not** carry the library
+    nickname; KiCad matches them against the item name alone. `gen/validate.py` now checks
+    every unit name against that rule.
+  * Derived symbols (`(extends …)`) are written out **resolved**, with the parent's
+    attributes and drawing copied in and the unit names renamed to the symbol itself —
+    which is what KiCad saves in a schematic's own symbol cache. The V2 sheet, saved by
+    Eeschema, has a flat `Audio:PCM5102A` and no `extends` anywhere; this file now matches
+    that structure exactly, and the validator flags any leftover `extends`.
 * **No on-board battery protection.** As in V2, the cell must be the protected type (the
   503040 packs with the little PCM tab). If yours is bare, add a DW01A + dual FET.
 * **No ESD/TVS** on VBUS or D+/D−. Add a USBLC6-2SC6 and a 5 V TVS if you want a rugged
@@ -221,6 +233,7 @@ Values that depend on a formula:
 
 ```bash
 KICAD_SYMBOLS=/usr/share/kicad/symbols python3 gen/gen_schematic.py   # writes the .kicad_sch
+python3 gen/validate.py mp3-wroom.kicad_sch                           # parser-rule check
 python3 gen/netlist.py mp3-wroom.kicad_sch                            # dump the netlist
 python3 gen/preview.py preview.png                                    # needs Pillow
 ```

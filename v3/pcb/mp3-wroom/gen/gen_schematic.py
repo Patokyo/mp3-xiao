@@ -86,15 +86,49 @@ def pin_map(lib, name):
 
 
 def embed_symbol(lib, name):
-    """lib_symbols entry for lib:name plus any parent it extends."""
-    out = []
-    for nm, node in get_symbol(lib, name):
-        node = S.parse(S.dump(node))[0]          # deep copy
-        node[1] = '%s:%s' % (lib, nm)
-        for sub in S.findall(node, 'symbol'):
-            sub[1] = '%s:%s' % (lib, str(sub[1]))
-        out.append(node)
-    return out
+    """A self-contained lib_symbols node for lib:name.
+
+    Two rules come straight from KiCad's parser (sch_io_kicad_sexpr_parser.cpp):
+
+    * only the top-level symbol carries the library nickname, because the child symbols
+      that hold each unit's drawing are matched against the item name alone, as
+      '<item>_<unit>_<body style>';
+    * a symbol built with (extends ...) is written out resolved, with the parent's
+      attributes and drawing copied in, which is what KiCad itself saves in a schematic
+      cache (see the V2 board, whose PCM5102A has no (extends) and owns its units).
+    """
+    chain = get_symbol(lib, name)                # parents first
+    node = S.parse(S.dump(chain[-1][1]))[0]      # deep copy of the symbol itself
+    node[1] = '%s:%s' % (lib, name)
+
+    attrs = []
+    for _, src in reversed(chain):               # the symbol's own values win
+        for x in src[2:]:
+            if isinstance(x, list) and str(x[0]) not in ('property', 'symbol', 'extends') \
+                    and str(x[0]) not in [str(a[0]) for a in attrs]:
+                attrs.append(x)
+
+    props = {}
+    for _, src in chain:                         # later (more derived) wins
+        for x in S.findall(src, 'property'):
+            props[str(x[1])] = x
+
+    # KiCad writes (embedded_fonts ...) after the unit children, not with the rest
+    fonts = [a for a in attrs if str(a[0]) == 'embedded_fonts']
+    attrs = [a for a in attrs if str(a[0]) != 'embedded_fonts']
+
+    own = S.findall(chain[-1][1], 'symbol')
+    srcs = [(chain[-1][0], own)] if own else [(nm, S.findall(n, 'symbol')) for nm, n in chain]
+    children = []
+    for src_name, subs in srcs:
+        for sub in subs:
+            sub = S.parse(S.dump(sub))[0]
+            sub_name = str(sub[1])
+            if sub_name.startswith(src_name + '_'):
+                sub[1] = name + sub_name[len(src_name):]
+            children.append(sub)
+
+    return [[node[0], node[1]] + attrs + list(props.values()) + children + fonts]
 
 
 # --------------------------------------------------------------------------- geometry
